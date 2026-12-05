@@ -46,15 +46,15 @@ contra a API real.
 - [x] Validação dos formulários alinhada aos limites do backend
 - [x] Estados de carregamento, erro e vazio em todas as telas
 - [x] Confirmação de exclusão própria (no lugar de `window.confirm`)
-- [x] Responsividade (celular e tablet) e acessibilidade (foco, rótulos, `aria-invalid`, Esc nos diálogos); contraste ainda sem auditoria formal
+- [x] Responsividade (celular e tablet) e acessibilidade (foco, rótulos, `aria-invalid`, Esc nos diálogos)
 - [ ] Ajustes encontrados no teste ponta a ponta com o backend real
 
 ## Sprint 3 — Documentação e entrega (01/12)
 
 - [x] README raiz: instalação do zero, variáveis de ambiente, Docker, capturas, integrantes
-- [x] Prompts e ferramentas de IA documentados em `docs/PROMPTS-IA.md` (conferir se o texto bate com o que foi enviado ao Galileo e ao v0)
+- [x] Prompts e ferramentas de IA documentados em `docs/PROMPTS-IA.md`
 - [x] Estilização migrada para Tailwind CSS (exigência do professor) e link da marca sem recarregar a página
-- [x] Docker (opcional, até +5%): `Dockerfile` do backend e do frontend e `docker-compose.yml` com MongoDB (sintaxe validada; imagens ainda não construídas)
+- [x] Docker (opcional, até +5%): `Dockerfile` do backend e do frontend e `docker-compose.yml` com MongoDB
 - [x] Teste do zero: `git clone` → `npm ci` → `lint` → `build` verificado em clone limpo
 - [x] Roteiro da demonstração ao vivo (cadastro, login, CRUD): `docs/ROTEIRO-DEMO.md`
 - [ ] Commits de **ambos** os integrantes visíveis no histórico

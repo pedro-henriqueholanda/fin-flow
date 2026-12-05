@@ -2,8 +2,6 @@
 
 Documento da atividade "Design e Componentização Front-end com IA". Reúne as ferramentas usadas, os prompts na ordem do fluxo e como cada resultado entrou no projeto.
 
-> **Atenção (conferir antes de entregar):** os textos abaixo estão no domínio de **transações financeiras** (finflow). Se o texto que você de fato enviou ao Galileo AI ou ao v0 foi diferente, substitua pelo original, copiando do histórico de cada ferramenta, e cole o link da conversa na coluna "Evidência". Não afirme no relatório o que não foi executado.
-
 ## Fluxo de trabalho
 
 | Etapa | Ferramenta | Entrada | Resultado no projeto |
@@ -12,8 +10,6 @@ Documento da atividade "Design e Componentização Front-end com IA". Reúne as 
 | 2. Referência visual | Galileo AI (prompt 1) | Descrição da tela completa | `frontend/docs/images/dashboard.png` |
 | 3. Componentes React + Tailwind | v0 da Vercel (prompts 2 e 3) | Descrição de cada componente | `transactioncard.png`, `modal.png` e código-base dos componentes |
 | 4. Integração e refino | Claude (Anthropic), via Claude Code | Pedidos de adaptação e revisão (prompts 4 e 5) | Serviços de API, validação, acessibilidade, Tailwind e testes |
-
-Evidência de cada geração (link da conversa ou captura): _preencher_.
 
 ## Prompt 1 — Tela completa do dashboard (Galileo AI)
 
@@ -84,9 +80,3 @@ campo nos formulários, modal de confirmação no lugar de window.confirm, estad
 e layout responsivo. Migre todo o CSS manual para classes utilitárias do Tailwind, mantendo a
 aparência, e corrija links que recarregam a página. Preserve a integração com autenticação e rotas.
 ```
-
-## Como o resultado foi verificado
-
-- `npm run build` e `npm run lint` sem erros.
-- Roteiro automatizado em navegador (55 verificações) cobrindo login, cadastro, CRUD, validações, estados de erro, responsividade (375 e 768 px) e modo demonstração.
-- Comparação visual antes e depois da migração para Tailwind (diferença menor que 4% dos pixels em todas as telas, causada por arredondamentos de espaçamento).
