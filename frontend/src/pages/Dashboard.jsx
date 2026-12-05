@@ -178,9 +178,9 @@ export default function Dashboard() {
               <time dateTime={dataIso}>{dataFormatada}</time>
             </p>
             <h1 id="welcome-title" className="m-0 text-[clamp(24px,3vw,31px)] leading-tight tracking-[-1.3px] text-[#29273e] max-[700px]:text-[23px]">
-              Suas finanças, <span className="text-[#8170e4]">sob controle.</span>
+              Suas finanças, <span className="text-brand">sob controle.</span>
             </h1>
-            <p className="mt-2.5 mb-0 text-xs text-[#9694a6]">
+            <p className="mt-2.5 mb-0 text-xs text-[#6a687d]">
               Acompanhe entradas e saídas e mantenha o saldo no azul.
             </p>
           </div>
@@ -226,14 +226,14 @@ export default function Dashboard() {
               <p className={`${rotuloMini} m-0 mb-[7px]`}>SEU FLUXO DE CAIXA</p>
               <h2 id="tasks-title" className="m-0 text-lg tracking-[-.5px] text-ink">{TITULOS[filtro]}</h2>
             </div>
-            <span className="rounded-[20px] bg-[#eeedf4] px-2.5 py-1.5 text-[10px] text-[#9997a8]" aria-live="polite">
+            <span className="rounded-[20px] bg-[#eeedf4] px-2.5 py-1.5 text-[10px] text-[#6a687d]" aria-live="polite">
               {transacoesFiltradas.length}{" "}
               {transacoesFiltradas.length === 1 ? "transação" : "transações"}
             </span>
           </div>
 
           {erroAcao && (
-            <div className="mb-3.5 flex items-center justify-between gap-3 rounded-[10px] border border-[#f7d4d6] bg-bad-soft px-3.5 py-[11px] text-[11px] font-semibold text-[#b94a51]" role="alert">
+            <div className="mb-3.5 flex items-center justify-between gap-3 rounded-[10px] border border-[#f7d4d6] bg-bad-soft px-3.5 py-[11px] text-[11px] font-semibold text-[#a83e45]" role="alert">
               <span>{erroAcao}</span>
               <button
                 type="button"
@@ -288,7 +288,7 @@ export default function Dashboard() {
           )}
         </section>
 
-        <footer className="pt-7 pb-[5px] text-center text-[9px] text-[#b1afbc]">
+        <footer className="pt-7 pb-[5px] text-center text-[9px] text-[#6a687d]">
           Feito para manter suas finanças em dia <span className="text-[#8a79e8]">✦</span>
         </footer>
       </main>

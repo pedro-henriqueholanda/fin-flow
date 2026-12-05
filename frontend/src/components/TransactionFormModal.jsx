@@ -143,7 +143,7 @@ export default function TransactionFormModal({ transacao, onFechar, onSalvar }) 
           </label>
 
           {erro && (
-            <p className="m-0 rounded-lg bg-bad-soft px-[11px] py-[9px] text-[10px] font-semibold text-[#b94a51]" role="alert">
+            <p className="m-0 rounded-lg bg-bad-soft px-[11px] py-[9px] text-[10px] font-semibold text-[#a83e45]" role="alert">
               {erro}
             </p>
           )}

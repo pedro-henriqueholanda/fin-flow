@@ -49,7 +49,7 @@ export default function Cadastro() {
     >
       <form onSubmit={handleSubmit} noValidate className="grid gap-3.5">
         {erro && (
-          <p className="m-0 rounded-lg bg-bad-soft px-3 py-2.5 text-xs font-semibold text-[#b94a51]" role="alert">
+          <p className="m-0 rounded-lg bg-bad-soft px-3 py-2.5 text-xs font-semibold text-[#a83e45]" role="alert">
             {erro}
           </p>
         )}

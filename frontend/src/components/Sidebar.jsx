@@ -6,7 +6,7 @@ const filtros = [
   { id: "saidas", label: "Saídas", icon: "↗" },
 ];
 
-const rotulo = "mx-[9px] text-[10px] font-extrabold tracking-[1.25px] text-[#9998aa] max-[700px]:hidden";
+const rotulo = "mx-[9px] text-[10px] font-extrabold tracking-[1.25px] text-[#6a687d] max-[700px]:hidden";
 
 export default function Sidebar({ filtro, onFiltrar, contagens }) {
   return (
@@ -31,9 +31,9 @@ export default function Sidebar({ filtro, onFiltrar, contagens }) {
         <span className="grid size-[34px] place-items-center rounded-[9px] bg-[#eeeaff] font-extrabold text-[#7664db]" aria-hidden="true">P</span>
         <span>
           <strong className="block text-xs">Minhas finanças</strong>
-          <small className="mt-[3px] block text-[10px] text-[#9998aa]">Pessoal</small>
+          <small className="mt-[3px] block text-[10px] text-[#6a687d]">Pessoal</small>
         </span>
-        <span className="ml-auto text-[#9b99aa]" aria-hidden="true">⌄</span>
+        <span className="ml-auto text-[#6a687d]" aria-hidden="true">⌄</span>
       </div>
 
       <div className={`${rotulo} mt-9 mb-3`}>MENU PRINCIPAL</div>
@@ -46,10 +46,11 @@ export default function Sidebar({ filtro, onFiltrar, contagens }) {
               key={item.id}
               className={`flex items-center gap-3 rounded-[9px] px-3 py-[11px] text-left text-xs transition max-[700px]:justify-center max-[700px]:px-1 max-[700px]:py-3 ${
                 ativo
-                  ? "bg-[#f0edff] font-bold text-[#6f5ed8]"
-                  : "bg-transparent text-[#77768b] hover:bg-[#f7f5ff] hover:text-[#6958d0]"
+                  ? "bg-[#f0edff] font-bold text-[#5b4ac2]"
+                  : "bg-transparent text-[#5f5d74] hover:bg-[#f7f5ff] hover:text-[#6958d0]"
               }`}
               onClick={() => onFiltrar(item.id)}
+              aria-label={`${item.label} (${contagens[item.id]})`}
               aria-current={ativo ? "page" : undefined}
             >
               <span className="w-[18px] text-center text-base max-[700px]:text-lg" aria-hidden="true">{item.icon}</span>
@@ -66,11 +67,11 @@ export default function Sidebar({ filtro, onFiltrar, contagens }) {
         <div className="rounded-xl border border-[#efebff] bg-gradient-to-br from-[#f5f2ff] to-[#faf9ff] p-4">
           <span className="text-[19px] text-[#8875e7]" aria-hidden="true">✦</span>
           <strong className="mt-2 mb-[5px] block text-xs text-[#403a69]">Cada real conta.</strong>
-          <p className="m-0 text-[10px] leading-[1.6] text-[#89869f]">
+          <p className="m-0 text-[10px] leading-[1.6] text-[#6a687d]">
             Registrar entradas e saídas é o primeiro passo para decidir melhor.
           </p>
         </div>
-        <div className="mx-[5px] mt-[22px] text-[9px] font-extrabold tracking-[1px] text-[#aaa9b7]">
+        <div className="mx-[5px] mt-[22px] text-[9px] font-extrabold tracking-[1px] text-[#6a687d]">
           FINFLOW <span className="px-[5px] text-[#8a79e8]">•</span> V1.0
         </div>
       </div>
