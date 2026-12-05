@@ -4,6 +4,7 @@ import AuthLayout from "../components/AuthLayout";
 import FormField from "../components/FormField";
 import { useAuth } from "../context/AuthContext";
 import { cadastrar } from "../services/authService";
+import { botao } from "../components/estilos";
 import { mensagemDeErro, validarCadastro } from "../utils/format";
 
 export default function Cadastro() {
@@ -46,9 +47,9 @@ export default function Cadastro() {
         </>
       }
     >
-      <form onSubmit={handleSubmit} noValidate className="auth-form">
+      <form onSubmit={handleSubmit} noValidate className="grid gap-3.5">
         {erro && (
-          <p className="form-error" role="alert">
+          <p className="m-0 rounded-lg bg-bad-soft px-3 py-2.5 text-xs font-semibold text-[#b94a51]" role="alert">
             {erro}
           </p>
         )}
@@ -87,7 +88,7 @@ export default function Cadastro() {
           onChange={(e) => setConfirmarSenha(e.target.value)}
           erro={errosCampos.confirmarSenha}
         />
-        <button type="submit" className="button button-primary auth-submit" disabled={carregando}>
+        <button type="submit" className={`${botao.primario} mt-1.5 !px-[15px] !py-[13px] !text-sm`} disabled={carregando}>
           {carregando ? "Cadastrando..." : "Criar conta"}
         </button>
       </form>

@@ -52,7 +52,8 @@ contra a API real.
 ## Sprint 3 — Documentação e entrega (01/12)
 
 - [x] README raiz: instalação do zero, variáveis de ambiente, Docker, capturas, integrantes
-- [ ] Prompts exatos usados no Galileo AI e no v0 (exigência da atividade): README traz os prompts de referência; **confirmar com os prompts realmente usados**
+- [x] Prompts e ferramentas de IA documentados em `docs/PROMPTS-IA.md` (conferir se o texto bate com o que foi enviado ao Galileo e ao v0)
+- [x] Estilização migrada para Tailwind CSS (exigência do professor) e link da marca sem recarregar a página
 - [x] Docker (opcional, até +5%): `Dockerfile` do backend e do frontend e `docker-compose.yml` com MongoDB (sintaxe validada; imagens ainda não construídas)
 - [x] Teste do zero: `git clone` → `npm ci` → `lint` → `build` verificado em clone limpo
 - [x] Roteiro da demonstração ao vivo (cadastro, login, CRUD): `docs/ROTEIRO-DEMO.md`

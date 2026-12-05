@@ -40,6 +40,7 @@ O sistema utiliza autenticação baseada em **JWT**, armazenamento seguro de sen
 | Tecnologia        | Finalidade                              |
 | ----------------- | --------------------------------------- |
 | **React**         | Interface do usuário                    |
+| **Tailwind CSS**  | Estilização por classes utilitárias     |
 | **Vite**          | Ambiente de desenvolvimento do frontend |
 | **Axios**         | Comunicação entre frontend e API        |
 | **Node.js**       | Ambiente de execução do backend         |
@@ -621,7 +622,7 @@ Consulte o arquivo `LICENSE` presente na raiz do repositório.
 
 ## 🎨 Atividade: Design e Componentização Front-end com IA
 
-O frontend é uma SPA de **gerenciamento de transações financeiras** ("finflow"), com hierarquia visual clara, responsividade, componentes reutilizáveis e dados simulados para demonstração.
+O frontend é uma SPA de **gerenciamento de transações financeiras** ("finflow"), construída com **React e Tailwind CSS**, com hierarquia visual clara, responsividade, componentes reutilizáveis e dados simulados para demonstração. Todo o estilo usa classes utilitárias do Tailwind; os tokens de cor e fonte ficam em `frontend/src/index.css` (`@theme`).
 
 ### Planejamento visual e arquitetura
 
@@ -653,15 +654,18 @@ Os componentes recebem dados e callbacks por props; o `Dashboard` concentra o es
 
 `frontend/src/data/transacoesMock.js` fornece sete transações fictícias (identificador, tipo, valor, categoria, descrição e data). Com `VITE_USE_MOCK=true`, o serviço `transactionMock.js` mantém esses dados em memória e o `Dashboard` renderiza a lista com `.map()` e `key={transacao._id}`. Em modo normal, os mesmos componentes consomem a API real através de `transactionService.js`.
 
-### Prompts utilizados como referência
+### Ferramentas de IA e prompts
 
-> **Prompt de planejamento visual (Galileo AI):** Crie um dashboard web responsivo para um gerenciador de tarefas pessoais chamado Taskflow. Use uma interface SaaS limpa, fundo cinza muito claro, cartões brancos, detalhes em roxo suave, tipografia moderna e bastante espaço em branco. Inclua uma sidebar com filtros Todas, Pendentes, Concluídas e Atrasadas; um cabeçalho com busca, botão Nova tarefa e perfil; uma área de boas-vindas; indicadores de total, em andamento, concluídas e atrasadas; e uma lista de tarefas com título, descrição, categoria, prazo, responsável e status. Priorize legibilidade, hierarquia visual e acessibilidade.
+| Etapa | Ferramenta | Resultado |
+| --- | --- | --- |
+| Wireframe | Excalidraw | `frontend/docs/images/wireframe-gerenciador-transacoes.png` |
+| Referência visual | Galileo AI | `frontend/docs/images/dashboard.png` |
+| Componentes React + Tailwind | v0 da Vercel | `transactioncard.png`, `modal.png` e código-base |
+| Integração, refino e testes | Claude (Anthropic), via Claude Code | Serviços de API, validação, acessibilidade e Tailwind |
 
-> **Prompt de geração de componentes (v0 da Vercel):** Gere componentes React funcionais e reutilizáveis para um dashboard de tarefas, com CSS responsivo. Crie Sidebar, Header, StatCard, TaskCard e modal de criação. Utilize props para dados e callbacks, estados visuais para tarefas pendentes/concluídas, botões acessíveis, busca, filtros e formulário controlado. Não utilize dados Lorem Ipsum: use exemplos realistas em português. Separe responsabilidades e mantenha o componente principal responsável pelo estado da lista.
+Os cinco prompts, na ordem do fluxo, estão em [docs/PROMPTS-IA.md](./docs/PROMPTS-IA.md). Exemplo (prompt 2, v0):
 
-> **Prompt de revisão com IA:** Revise a implementação React procurando problemas de componentização, acessibilidade, responsividade, uso de keys em listas e atualização imutável do estado. Explique as correções e preserve a integração existente com autenticação e rotas.
-
-Esses prompts partiram do domínio de tarefas; o projeto foi depois adaptado ao domínio de transações, mantendo a estrutura de componentes. Eles documentam os prompts de referência usados para orientar a implementação com assistência de IA e não constituem comprovante de execução ou exportação nas plataformas Galileo AI, Figma AI ou v0.
+> Crie um componente React funcional chamado TransactionCard usando Tailwind CSS. Props: transacao ({ _id, type: "entrada" | "saida", value, category, description, date }), onEditar(transacao) e onExcluir(transacao). Mostre um ícone do tipo, a categoria com um selo Entrada (verde) ou Saída (vermelho), a descrição, a data em dd/mm/aaaa e o valor em reais com sinal. Inclua botões de editar e excluir com aria-label e foco visível. Sem dados fixos dentro do componente: tudo vem por props.
 
 ### Captura de tela
 

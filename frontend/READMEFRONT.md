@@ -1,4 +1,4 @@
-## Frontend (React + Vite)
+## Frontend (React + Vite + Tailwind CSS)
 
 ### Pré-requisitos
 - Node.js 18+ instalado
@@ -48,6 +48,7 @@ frontend/
 │   ├── data/         # transacoesMock.js (dados do modo demonstração)
 │   ├── utils/        # format.js (moeda, datas, validações, mensagens de erro)
 │   ├── App.jsx
+│   ├── index.css     # Tailwind + tokens (@theme)
 │   └── main.jsx
 ├── Dockerfile, nginx.conf
 ├── .env.example
@@ -123,7 +124,7 @@ Estrutura de componentes planejada antes da geração visual:
 
 ### Passo 2 — Geração de UI com IA
 
-A partir da estrutura definida no wireframe, foram criados 3 prompts para gerar as peças visuais da interface.
+A partir da estrutura definida no wireframe, foram criados 3 prompts (Galileo AI e v0) para gerar as peças visuais da interface. O texto completo dos prompts e das etapas de integração está em [`../docs/PROMPTS-IA.md`](../docs/PROMPTS-IA.md).
 
 **1. Tela completa do Dashboard**
 

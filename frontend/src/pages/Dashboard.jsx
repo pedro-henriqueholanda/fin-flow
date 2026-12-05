@@ -5,6 +5,7 @@ import Sidebar from "../components/Sidebar";
 import StatCard from "../components/StatCard";
 import TransactionCard from "../components/TransactionCard";
 import ConfirmDialog from "../components/ConfirmDialog";
+import { botao, rotuloMini } from "../components/estilos";
 import SkeletonList from "../components/SkeletonList";
 import TransactionFormModal from "../components/TransactionFormModal";
 import {
@@ -27,6 +28,11 @@ const TIPO_DO_FILTRO = { entradas: "entrada", saidas: "saida" };
 function ordenarPorData(lista) {
   return [...lista].sort((a, b) => new Date(b.date) - new Date(a.date));
 }
+
+const vazio = "rounded-xl border border-dashed border-[#dedbe9] bg-white px-5 py-[42px] text-center";
+const vazioIcone = "text-[30px] text-[#8c7be9]";
+const vazioTitulo = "mt-2.5 mb-[5px] text-sm text-[#39364e]";
+const vazioTexto = "mb-[17px] text-[11px] text-muted";
 
 function lancamentos(quantidade) {
   return `${quantidade} ${quantidade === 1 ? "lançamento" : "lançamentos"}`;
@@ -154,10 +160,10 @@ export default function Dashboard() {
   ].join("-");
 
   return (
-    <div className="app-shell">
+    <div className="flex min-h-screen bg-surface">
       <Sidebar filtro={filtro} onFiltrar={setFiltro} contagens={contagens} />
 
-      <main className="main-content">
+      <main className="mx-auto min-w-0 max-w-[1440px] flex-1 px-12 pb-5 max-[1050px]:px-7 max-[700px]:px-4 max-[700px]:pb-[15px]">
         <Header
           busca={busca}
           onBuscar={setBusca}
@@ -166,24 +172,24 @@ export default function Dashboard() {
           modoDemonstracao={modoDemonstracao}
         />
 
-        <section className="welcome-section" aria-labelledby="welcome-title">
+        <section className="flex items-center justify-between pt-[39px] pb-7 max-[700px]:pt-[30px] max-[700px]:pb-[22px]" aria-labelledby="welcome-title">
           <div>
-            <p className="eyebrow">
+            <p className={`${rotuloMini} m-0 mb-[11px] lowercase`}>
               <time dateTime={dataIso}>{dataFormatada}</time>
             </p>
-            <h1 id="welcome-title">
-              Suas finanças, <span>sob controle.</span>
+            <h1 id="welcome-title" className="m-0 text-[clamp(24px,3vw,31px)] leading-tight tracking-[-1.3px] text-[#29273e] max-[700px]:text-[23px]">
+              Suas finanças, <span className="text-[#8170e4]">sob controle.</span>
             </h1>
-            <p className="welcome-copy">
+            <p className="mt-2.5 mb-0 text-xs text-[#9694a6]">
               Acompanhe entradas e saídas e mantenha o saldo no azul.
             </p>
           </div>
-          <div className="welcome-mark" aria-hidden="true">
+          <div className="grid size-[55px] rotate-[8deg] place-items-center rounded-[17px] bg-[#efedff] text-[30px] text-[#8c7be9] max-[700px]:size-[42px] max-[700px]:text-[23px] max-[480px]:hidden" aria-hidden="true">
             ✦
           </div>
         </section>
 
-        <section className="stats-grid" aria-label="Resumo financeiro">
+        <section className="grid grid-cols-4 gap-[15px] max-[1050px]:grid-cols-2 max-[700px]:gap-[9px]" aria-label="Resumo financeiro">
           <StatCard
             label="Saldo atual"
             value={formatarMoeda(totais.saldo)}
@@ -214,23 +220,24 @@ export default function Dashboard() {
           />
         </section>
 
-        <section className="tasks-section" aria-labelledby="tasks-title">
-          <div className="section-heading">
+        <section className="mt-[38px] max-[700px]:mt-7" aria-labelledby="tasks-title">
+          <div className="mb-[15px] flex items-end justify-between">
             <div>
-              <p className="eyebrow">SEU FLUXO DE CAIXA</p>
-              <h2 id="tasks-title">{TITULOS[filtro]}</h2>
+              <p className={`${rotuloMini} m-0 mb-[7px]`}>SEU FLUXO DE CAIXA</p>
+              <h2 id="tasks-title" className="m-0 text-lg tracking-[-.5px] text-ink">{TITULOS[filtro]}</h2>
             </div>
-            <span className="task-count" aria-live="polite">
+            <span className="rounded-[20px] bg-[#eeedf4] px-2.5 py-1.5 text-[10px] text-[#9997a8]" aria-live="polite">
               {transacoesFiltradas.length}{" "}
               {transacoesFiltradas.length === 1 ? "transação" : "transações"}
             </span>
           </div>
 
           {erroAcao && (
-            <div className="alert-banner" role="alert">
+            <div className="mb-3.5 flex items-center justify-between gap-3 rounded-[10px] border border-[#f7d4d6] bg-bad-soft px-3.5 py-[11px] text-[11px] font-semibold text-[#b94a51]" role="alert">
               <span>{erroAcao}</span>
               <button
                 type="button"
+                className="border-0 bg-transparent text-[17px] text-inherit"
                 onClick={() => setErroAcao("")}
                 aria-label="Dispensar aviso"
               >
@@ -242,16 +249,16 @@ export default function Dashboard() {
           {carregando ? (
             <SkeletonList />
           ) : erroLista ? (
-            <div className="empty-state" role="alert">
-              <span aria-hidden="true">!</span>
-              <h3>Não foi possível carregar</h3>
-              <p>{erroLista}</p>
-              <button type="button" className="button button-primary" onClick={tentarNovamente}>
+            <div className={vazio} role="alert">
+              <span className={vazioIcone} aria-hidden="true">!</span>
+              <h3 className={vazioTitulo}>Não foi possível carregar</h3>
+              <p className={vazioTexto}>{erroLista}</p>
+              <button type="button" className={botao.primario} onClick={tentarNovamente}>
                 Tentar novamente
               </button>
             </div>
           ) : transacoesFiltradas.length > 0 ? (
-            <div className="task-list">
+            <div className="grid gap-2.5">
               {transacoesFiltradas.map((transacao) => (
                 <TransactionCard
                   key={transacao._id}
@@ -262,17 +269,17 @@ export default function Dashboard() {
               ))}
             </div>
           ) : (
-            <div className="empty-state" role="status">
-              <span aria-hidden="true">✧</span>
-              <h3>Nenhuma transação encontrada</h3>
-              <p>
+            <div className={vazio} role="status">
+              <span className={vazioIcone} aria-hidden="true">✧</span>
+              <h3 className={vazioTitulo}>Nenhuma transação encontrada</h3>
+              <p className={vazioTexto}>
                 {contagens.todas === 0
                   ? "Registre sua primeira entrada ou saída."
                   : "Tente alterar o filtro ou a busca, ou registre uma nova transação."}
               </p>
               <button
                 type="button"
-                className="button button-primary"
+                className={botao.primario}
                 onClick={() => setModal({ transacao: null })}
               >
                 Nova transação
@@ -281,8 +288,8 @@ export default function Dashboard() {
           )}
         </section>
 
-        <footer className="page-footer">
-          Feito para manter suas finanças em dia <span>✦</span>
+        <footer className="pt-7 pb-[5px] text-center text-[9px] text-[#b1afbc]">
+          Feito para manter suas finanças em dia <span className="text-[#8a79e8]">✦</span>
         </footer>
       </main>
 
