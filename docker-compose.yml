@@ -1,0 +1,40 @@
+# Sobe MongoDB + API + frontend com um comando:
+#   docker compose up --build
+# Depois abra http://localhost:5173
+#
+# Nenhum arquivo .env é obrigatório: os valores abaixo servem para desenvolvimento/demonstração.
+# Para usar o MongoDB Atlas ou trocar o segredo, defina MONGO_URI / JWT_SECRET no ambiente
+# (ou em um arquivo .env na raiz, ao lado deste compose).
+services:
+  mongo:
+    image: mongo:7
+    volumes:
+      - mongo-data:/data/db
+
+  backend:
+    build: ./backend
+    environment:
+      PORT: 3000
+      MONGO_URI: ${MONGO_URI:-mongodb://mongo:27017/gerenciador-financeiro}
+      JWT_SECRET: ${JWT_SECRET:-segredo-apenas-para-desenvolvimento}
+      # O CORS do backend (PR #9) exige a origem exata do frontend.
+      FRONTEND_URL: http://localhost:5173
+    ports:
+      - "3000:3000"
+    depends_on:
+      - mongo
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        # O navegador acessa a API pela porta publicada no seu computador.
+        VITE_API_URL: http://localhost:3000/api
+        VITE_USE_MOCK: "false"
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
+
+volumes:
+  mongo-data:

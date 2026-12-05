@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { botao } from "./estilos";
 
 // Diálogo de confirmação acessível (substitui window.confirm).
 export default function ConfirmDialog({
@@ -26,25 +27,25 @@ export default function ConfirmDialog({
 
   return (
     <div
-      className="modal-backdrop"
+      className="fixed inset-0 z-10 grid place-items-center bg-[#24213d70] p-5 backdrop-blur-[3px]"
       onMouseDown={(event) => {
         if (event.target === event.currentTarget && !ocupado) onCancelar();
       }}
     >
       <section
-        className="task-modal confirm-dialog"
+        className="w-[min(100%,400px)] rounded-2xl bg-white p-[25px] shadow-[0_20px_70px_#201c3a30] max-[480px]:px-4 max-[480px]:py-5"
         role="alertdialog"
         aria-modal="true"
         aria-labelledby="confirm-title"
         aria-describedby="confirm-message"
       >
-        <h2 id="confirm-title">{titulo}</h2>
-        <p id="confirm-message">{mensagem}</p>
-        <div className="modal-actions">
+        <h2 id="confirm-title" className="m-0 mb-2 text-[19px] text-ink">{titulo}</h2>
+        <p id="confirm-message" className="m-0 mb-[18px] text-[13px] leading-[1.55] text-[#77758b]">{mensagem}</p>
+        <div className="flex justify-end gap-[9px] pt-[7px] max-[480px]:flex-col-reverse [&>button]:max-[480px]:w-full [&>button]:max-[480px]:p-[13px]">
           <button
             ref={cancelarRef}
             type="button"
-            className="button button-ghost"
+            className={botao.fantasma}
             onClick={onCancelar}
             disabled={ocupado}
           >
@@ -52,7 +53,7 @@ export default function ConfirmDialog({
           </button>
           <button
             type="button"
-            className={`button ${perigo ? "button-danger" : "button-primary"}`}
+            className={perigo ? botao.perigo : botao.primario}
             onClick={onConfirmar}
             disabled={ocupado}
           >
