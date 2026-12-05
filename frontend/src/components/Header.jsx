@@ -9,7 +9,7 @@ export default function Header({
 }) {
   return (
     <header className="flex h-[86px] items-center justify-between gap-5 border-b border-line-strong max-[700px]:h-[70px] max-[480px]:gap-2.5">
-      <label className="flex w-[min(360px,42%)] items-center gap-2.5 rounded-[9px] border border-[#eae9f0] bg-white px-[13px] py-2.5 text-[#a09eaf] max-[700px]:w-[45%] max-[480px]:w-full">
+      <label className="flex w-[min(360px,42%)] items-center gap-2.5 rounded-[9px] border border-[#eae9f0] bg-white px-[13px] py-2.5 text-[#6a687d] max-[700px]:w-[45%] max-[480px]:w-full">
         <span className="text-[22px]" aria-hidden="true">⌕</span>
         <input
           type="search"
@@ -42,10 +42,10 @@ export default function Header({
         </button>
 
         <div className="flex items-center gap-[9px] max-[480px]:hidden" aria-label="Usuário conectado">
-          <div className="grid size-[34px] place-items-center rounded-full bg-[#e8e3ff] text-[10px] font-extrabold text-[#6958c8]" aria-hidden="true">EU</div>
+          <div className="grid size-[34px] place-items-center rounded-full bg-[#e8e3ff] text-[10px] font-extrabold text-[#5b4ac2]" aria-hidden="true">EU</div>
           <div className="max-[700px]:hidden">
             <strong className="block text-[11px] text-[#38364a]">Minha conta</strong>
-            <small className="mt-[3px] block text-[9px] text-[#aaa8b6]">Sessão ativa</small>
+            <small className="mt-[3px] block text-[9px] text-[#6a687d]">Sessão ativa</small>
           </div>
         </div>
 

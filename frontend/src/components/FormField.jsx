@@ -13,7 +13,7 @@ export default function FormField({ label, erro, ...inputProps }) {
         id={id}
         aria-invalid={Boolean(erro)}
         aria-describedby={erro ? erroId : undefined}
-        className={`w-full rounded-[10px] border px-[13px] py-3 text-sm text-[#39364c] outline-none transition placeholder:text-[#b5b3c2] ${
+        className={`w-full rounded-[10px] border px-[13px] py-3 text-sm text-[#39364c] outline-none transition placeholder:text-[#8a889b] ${
           erro
             ? "border-[#e58a90] bg-[#fffafa] focus:shadow-[0_0_0_3px_#e58a9024]"
             : "border-[#e3e1ec] bg-white focus:border-[#9688e9] focus:shadow-[0_0_0_3px_#8b7be91c]"
@@ -21,7 +21,7 @@ export default function FormField({ label, erro, ...inputProps }) {
         {...inputProps}
       />
       {erro && (
-        <p className="m-0 text-xs font-semibold text-[#b94a51]" id={erroId} data-testid="erro-campo">
+        <p className="m-0 text-xs font-semibold text-[#a83e45]" id={erroId} data-testid="erro-campo">
           {erro}
         </p>
       )}

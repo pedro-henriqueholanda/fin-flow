@@ -23,7 +23,7 @@ export default function TransactionCard({ transacao, onEditar, onExcluir }) {
           <h3 className="m-0 text-xs font-bold text-[#38364b]">{transacao.category}</h3>
           <span
             className={`rounded-[20px] px-[7px] py-1 text-[8px] font-bold ${
-              entrada ? "bg-[#eaf7f0] text-[#4b9e78]" : "bg-bad-soft text-[#c9656b]"
+              entrada ? "bg-[#eaf7f0] text-[#2a7a58]" : "bg-bad-soft text-[#b5424a]"
             }`}
           >
             {entrada ? "Entrada" : "Saída"}
@@ -32,7 +32,7 @@ export default function TransactionCard({ transacao, onEditar, onExcluir }) {
         <p className="mt-1.5 mb-2.5 text-[10px] leading-normal text-muted">
           {transacao.description || "Sem descrição"}
         </p>
-        <div className="flex flex-wrap items-center gap-[7px] text-[9px] text-[#a09eae] max-[700px]:gap-[5px]" data-testid="tx-data">
+        <div className="flex flex-wrap items-center gap-[7px] text-[9px] text-[#6a687d] max-[700px]:gap-[5px]" data-testid="tx-data">
           <span className="size-1.5 rounded-full bg-[#9585e9]" aria-hidden="true" />
           <span>◷ {formatarData(transacao.date)}</span>
         </div>
@@ -59,7 +59,7 @@ export default function TransactionCard({ transacao, onEditar, onExcluir }) {
         </button>
         <button
           type="button"
-          className="border-0 bg-transparent px-1 text-[19px] text-[#c0bdcb] transition hover:text-[#d66d76]"
+          className="border-0 bg-transparent px-1 text-[19px] text-[#6a687d] transition hover:text-[#c0463e]"
           onClick={() => onExcluir(transacao)}
           aria-label={`Excluir transação: ${transacao.category}`}
           title="Excluir transação"

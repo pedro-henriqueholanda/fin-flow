@@ -40,7 +40,7 @@ export default function ConfirmDialog({
         aria-describedby="confirm-message"
       >
         <h2 id="confirm-title" className="m-0 mb-2 text-[19px] text-ink">{titulo}</h2>
-        <p id="confirm-message" className="m-0 mb-[18px] text-[13px] leading-[1.55] text-[#77758b]">{mensagem}</p>
+        <p id="confirm-message" className="m-0 mb-[18px] text-[13px] leading-[1.55] text-[#5f5d74]">{mensagem}</p>
         <div className="flex justify-end gap-[9px] pt-[7px] max-[480px]:flex-col-reverse [&>button]:max-[480px]:w-full [&>button]:max-[480px]:p-[13px]">
           <button
             ref={cancelarRef}

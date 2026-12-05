@@ -11,7 +11,7 @@ export default function StatCard({ label, value, detail, icon, tone }) {
       data-testid="stat-card"
       className="min-w-0 overflow-hidden rounded-xl border border-line bg-white px-[18px] py-[17px] shadow-[0_3px_12px_#29273e05] max-[700px]:p-[13px]"
     >
-      <div className="flex items-center justify-between text-[10px] font-semibold text-[#8f8da0] max-[700px]:text-[9px]">
+      <div className="flex items-center justify-between text-[10px] font-semibold text-[#6a687d] max-[700px]:text-[9px]">
         <span data-testid="stat-label">{label}</span>
         <span className={`grid size-[29px] place-items-center rounded-[9px] text-sm ${tons[tone]}`}>{icon}</span>
       </div>
@@ -21,7 +21,7 @@ export default function StatCard({ label, value, detail, icon, tone }) {
       >
         {value}
       </strong>
-      <small className="text-[9px] text-[#aaa8b7] max-[390px]:text-[8px]">{detail}</small>
+      <small className="text-[9px] text-[#6a687d] max-[390px]:text-[8px]">{detail}</small>
     </article>
   );
 }

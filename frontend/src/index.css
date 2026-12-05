@@ -3,20 +3,20 @@
 
 @theme {
   --font-sans: 'DM Sans', Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --color-brand: #7968df;
-  --color-brand-dark: #6857ce;
+  --color-brand: #6c5bd3;
+  --color-brand-dark: #5b4ac2;
   --color-brand-soft: #f0edff;
   --color-brand-text: #6f5ed8;
   --color-ink: #302e43;
-  --color-muted: #9997a8;
+  --color-muted: #6a687d;
   --color-line: #eeedf3;
   --color-line-strong: #ececf2;
   --color-surface: #f7f7fb;
-  --color-good: #3f9c74;
+  --color-good: #2a7a58;
   --color-good-soft: #eaf8f1;
-  --color-bad: #d4565d;
+  --color-bad: #c0463e;
   --color-bad-soft: #fff0f0;
-  --color-warn: #c28a42;
+  --color-warn: #8f5f1c;
   --color-warn-soft: #fff5e8;
 }
 
@@ -26,5 +26,5 @@
   #root { min-height: 100vh; }
   button:not(:disabled), [role="button"] { cursor: pointer; }
   button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 3px solid #a99df0; outline-offset: 2px; }
-  ::selection { color: #fff; background: #7968df; }
+  ::selection { color: #fff; background: #6c5bd3; }
 }

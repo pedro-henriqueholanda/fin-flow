@@ -10,9 +10,9 @@ export default function AuthLayout({ titulo, subtitulo, children, rodape }) {
           </span>
         </div>
         <h1 className="mt-[26px] mb-1.5 text-[26px] leading-tight tracking-[-1px] text-[#29273e] max-[480px]:text-[23px]">{titulo}</h1>
-        <p className="mb-[22px] text-[13px] leading-normal text-[#8f8da0]">{subtitulo}</p>
+        <p className="mb-[22px] text-[13px] leading-normal text-[#6a687d]">{subtitulo}</p>
         {children}
-        <p className="mt-[22px] text-center text-[13px] text-[#8f8da0] [&_a]:font-bold [&_a]:text-brand-text [&_a]:no-underline hover:[&_a]:underline">
+        <p className="mt-[22px] text-center text-[13px] text-[#6a687d] [&_a]:font-bold [&_a]:text-brand-text [&_a]:no-underline hover:[&_a]:underline">
           {rodape}
         </p>
       </section>
