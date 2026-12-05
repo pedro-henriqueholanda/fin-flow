@@ -4,7 +4,7 @@ Aplicação web de **gestão financeira pessoal simples**, desenvolvida como pro
 
 O objetivo do sistema é permitir que usuários criem uma conta, façam login e organizem seus lançamentos financeiros de forma simples, mantendo as informações persistidas em banco de dados e protegidas por autenticação.
 
-> **Status do projeto:** em desenvolvimento
+> **Status do projeto:** frontend integrado à API (login, cadastro e CRUD de transações) e empacotamento com Docker; testes finais em andamento
 
 ---
 
@@ -53,7 +53,7 @@ O sistema utiliza autenticação baseada em **JWT**, armazenamento seguro de sen
 | **Git / GitHub**  | Controle de versão e colaboração        |
 | **Postman**       | Testes da API                           |
 
-> Docker pode ser adicionado posteriormente como diferencial de empacotamento.
+> **Docker** e **Docker Compose** empacotam MongoDB, API e frontend (veja "Executando com Docker").
 
 ---
 
@@ -289,13 +289,44 @@ npm install
 npm run dev
 ```
 
-Caso o projeto utilize um arquivo de ambiente para a URL da API, configure a variável `VITE_API_URL` conforme o ambiente local.
-
-Exemplo:
+Crie `frontend/.env` a partir do `.env.example`:
 
 ```env
 VITE_API_URL=http://localhost:3000/api
+VITE_USE_MOCK=false
 ```
+
+No backend, `FRONTEND_URL` deve ser a **origem exata** do frontend (ex.: `http://localhost:5173`), pois o CORS só libera essa origem. O Vite lê o `.env` apenas ao iniciar: reinicie o `npm run dev` após alterá-lo.
+
+---
+
+## 🐳 Executando com Docker
+
+Com o Docker instalado, um único comando sobe **MongoDB + API + frontend**:
+
+```bash
+docker compose up --build
+```
+
+Depois abra **http://localhost:5173**, crie uma conta e use o painel.
+
+| Serviço | Porta | Observação |
+| --- | --- | --- |
+| `frontend` | 5173 | Vite compilado e servido pelo nginx |
+| `backend` | 3000 | API Express |
+| `mongo` | (interna) | MongoDB 7 com volume `mongo-data` |
+
+Nenhum `.env` é obrigatório: o compose usa valores de desenvolvimento. Para usar o MongoDB Atlas ou um segredo próprio, defina `MONGO_URI` e `JWT_SECRET` no ambiente ou em um `.env` ao lado do `docker-compose.yml`.
+
+> `FRONTEND_URL` (CORS do backend) e `VITE_API_URL` (frontend) já vêm alinhados a `localhost:5173` e `localhost:3000`. Se mudar as portas, ajuste os dois.
+
+Para parar e apagar os dados: `docker compose down -v`.
+
+---
+
+## 🧭 Demonstração sem backend
+
+Para apresentar o frontend sem API nem banco, crie `frontend/.env` com `VITE_USE_MOCK=true`. Login, listagem e CRUD passam a funcionar em memória, com 7 transações fictícias, e o painel exibe o selo "MODO DEMONSTRAÇÃO". Os dados somem ao recarregar a página.
 
 ---
 
@@ -581,46 +612,46 @@ Consulte o arquivo `LICENSE` presente na raiz do repositório.
 
 ## 🚀 Próximas etapas
 
-* Finalizar a integração do frontend com as rotas de transações.
-* Validar o fluxo completo Frontend → API → MongoDB.
-* Revisar validações de entrada e tratamento de erros.
-* Executar testes finais de autenticação e CRUD.
-* Finalizar documentação e preparação para apresentação.
-* Avaliar Docker como diferencial de entrega.
+* Validar o fluxo completo Frontend → API → MongoDB em ambiente real (a integração do frontend com as rotas de transações já está implementada).
+* Executar testes finais de autenticação e CRUD com o backend publicado.
+* Filtro por período e resumo por categoria no painel.
 
 
 ---
 
 ## 🎨 Atividade: Design e Componentização Front-end com IA
 
-Nesta etapa, o frontend recebeu uma interface SPA de gerenciamento de tarefas, com foco em hierarquia visual, responsividade, componentes reutilizáveis e dados simulados.
+O frontend é uma SPA de **gerenciamento de transações financeiras** ("finflow"), com hierarquia visual clara, responsividade, componentes reutilizáveis e dados simulados para demonstração.
 
 ### Planejamento visual e arquitetura
 
 A tela foi organizada em três regiões:
 
-- **Sidebar:** marca, espaço de trabalho e filtros por todas, pendentes, concluídas e atrasadas.
-- **Header:** campo de busca, ação para criar tarefa, perfil e saída da conta.
-- **Conteúdo principal:** saudação, indicadores de tarefas e lista de cartões.
+- **Sidebar:** marca e filtros Todas, Entradas e Saídas, com contadores.
+- **Header:** busca, botão "Nova transação", selo de modo demonstração e saída da conta.
+- **Conteúdo principal:** saudação, indicadores (saldo, entradas, saídas, total) e lista de cartões.
+
+O wireframe e as capturas geradas estão em `frontend/docs/images/`.
 
 ### Componentes React
 
 | Componente | Responsabilidade |
 | --- | --- |
-| `TaskSidebar` | Navegação e filtros da lista |
-| `TaskHeader` | Busca, criação e ações do usuário |
+| `Sidebar` | Navegação e filtros da lista |
+| `Header` | Busca, criação e ações do usuário |
 | `StatCard` | Indicadores resumidos |
-| `TaskCard` | Exibição e ações de uma tarefa |
-| `TaskFormModal` | Formulário para criar tarefas |
+| `TransactionCard` | Exibição e ações (editar/excluir) de uma transação |
+| `TransactionFormModal` | Formulário de criar e editar |
+| `ConfirmDialog` | Confirmação de exclusão (substitui `window.confirm`) |
+| `SkeletonList` | Estado de carregamento da lista |
+| `AuthLayout` / `FormField` | Moldura e campos validados de login e cadastro |
 | `Dashboard` | Estado, filtros e composição da página |
 
-Os componentes recebem dados e callbacks por props. Assim, cada parte visual pode ser mantida e testada isoladamente.
+Os componentes recebem dados e callbacks por props; o `Dashboard` concentra o estado.
 
 ### Dados simulados e renderização
 
-O arquivo `frontend/src/data/tasks.js` fornece sete tarefas fictícias com identificador, título, descrição, responsável, categoria, prazo e status. O Dashboard mantém os dados em `useState`, filtra a coleção e utiliza `.map()` com `key={tarefa.id}` para renderizar cada `TaskCard`.
-
-A criação, conclusão e exclusão de tarefas funcionam localmente durante a demonstração. Os dados são mocks em memória e são reiniciados ao recarregar a página; a integração com a API deverá substituir essa fonte quando o backend de tarefas estiver disponível.
+`frontend/src/data/transacoesMock.js` fornece sete transações fictícias (identificador, tipo, valor, categoria, descrição e data). Com `VITE_USE_MOCK=true`, o serviço `transactionMock.js` mantém esses dados em memória e o `Dashboard` renderiza a lista com `.map()` e `key={transacao._id}`. Em modo normal, os mesmos componentes consomem a API real através de `transactionService.js`.
 
 ### Prompts utilizados como referência
 
@@ -630,26 +661,29 @@ A criação, conclusão e exclusão de tarefas funcionam localmente durante a de
 
 > **Prompt de revisão com IA:** Revise a implementação React procurando problemas de componentização, acessibilidade, responsividade, uso de keys em listas e atualização imutável do estado. Explique as correções e preserve a integração existente com autenticação e rotas.
 
-Os prompts acima documentam os prompts de referência usados para orientar a implementação com assistência de IA; não constituem comprovante de execução ou exportação nas plataformas Galileo AI, Figma AI ou v0.
+Esses prompts partiram do domínio de tarefas; o projeto foi depois adaptado ao domínio de transações, mantendo a estrutura de componentes. Eles documentam os prompts de referência usados para orientar a implementação com assistência de IA e não constituem comprovante de execução ou exportação nas plataformas Galileo AI, Figma AI ou v0.
 
 ### Captura de tela
 
-Após iniciar o frontend, registre uma captura da interface e adicione-a aqui:
+Painel em modo demonstração (`VITE_USE_MOCK=true`):
 
-```md
-![Dashboard Taskflow](./frontend/docs/dashboard-taskflow.png)
-```
+![Painel de transações](./frontend/docs/images/app-dashboard.png)
+
+Tela de login:
+
+![Tela de login](./frontend/docs/images/app-login.png)
+
+Maquete gerada com IA que serviu de referência visual: [dashboard.png](./frontend/docs/images/dashboard.png).
 
 ### Como executar
 
 ```bash
 cd frontend
 npm install
+cp .env.example .env
 npm run dev
 ```
 
-
-
 ### Documento de planejamento
 
-O esboço da interface, a árvore de componentes, as responsabilidades, os critérios de UX/acessibilidade, o modelo dos mocks e os prompts de referência estão documentados em [frontend/docs/arquitetura-frontend.md](./frontend/docs/arquitetura-frontend.md). A captura de tela indicada acima ainda deve ser gerada no Codespace após a validação visual da aplicação.
+O esboço da interface, a árvore de componentes, as responsabilidades e os critérios de UX/acessibilidade estão em [frontend/docs/arquitetura-frontend.md](./frontend/docs/arquitetura-frontend.md). O plano de sprints está em [docs/PLANO-SPRINTS.md](./docs/PLANO-SPRINTS.md) e o roteiro da apresentação em [docs/ROTEIRO-DEMO.md](./docs/ROTEIRO-DEMO.md).
