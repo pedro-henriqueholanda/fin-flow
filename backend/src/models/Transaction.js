@@ -15,12 +15,16 @@ const transactionSchema = new mongoose.Schema({
         type: mongoose.Schema.Types.Decimal128,
         required: true,
         validate: {
-                validator: function (value) {
-                    return parseFloat(value.toString()) > 0;
-                },
-                message: "O valor deve ser maior que zero"
-            }
-        },
+            validator: function (value) {
+                if (value === null || value === undefined) {
+                    return false;
+                }
+                const numericValue = Number(value.toString());
+                return Number.isFinite(numericValue) && numericValue > 0;
+            },
+            message: "O valor deve ser maior que zero"
+        }
+    },
     category: {
         type: String,
         required: true,

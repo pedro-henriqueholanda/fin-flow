@@ -1,16 +1,33 @@
 const mongoose = require("mongoose");
 const Transaction = require("../models/Transaction");
 
+const ALLOWED_FIELDS = ["type", "value", "category", "description", "date"];
+
+const isPlainObject = (value) =>
+    Boolean(value) && typeof value === "object" && !Array.isArray(value);
+
 const createTransaction = async (req, res, next) => {
     try {
+        if (!isPlainObject(req.body)) {
+            return res.status(400).json({
+                message: "Corpo da requisição inválido"
+            });
+        }
+
+        const { type, value, category, description, date } = req.body;
+
         const transaction = await Transaction.create({
-            ...req.body,
+            type,
+            value,
+            category,
+            description,
+            date,
             user: req.userId
         });
 
-        res.status(201).json(transaction);
+        return res.status(201).json(transaction);
     } catch (error) {
-        next(error);
+        return next(error);
     }
 };
 
@@ -59,18 +76,31 @@ const updateTransaction = async (req, res, next) => {
             });
         }
 
+        if (!isPlainObject(req.body)) {
+            return res.status(400).json({
+                message: "Corpo da requisição inválido"
+            });
+        }
+
+        const updateData = {};
+        for (const field of ALLOWED_FIELDS) {
+            if (req.body[field] !== undefined) {
+                updateData[field] = req.body[field];
+            }
+        }
+
+        if (Object.keys(updateData).length === 0) {
+            return res.status(400).json({
+                message: "Informe ao menos um campo válido para atualização"
+            });
+        }
+
         const transaction = await Transaction.findOneAndUpdate(
             {
                 _id: req.params.id,
                 user: req.userId
             },
-            {
-                type: req.body.type,
-                value: req.body.value,
-                category: req.body.category,
-                description: req.body.description,
-                date: req.body.date
-            },
+            { $set: updateData },
             {
                 new: true,
                 runValidators: true
@@ -83,9 +113,9 @@ const updateTransaction = async (req, res, next) => {
             });
         }
 
-        res.json(transaction);
+        return res.json(transaction);
     } catch (error) {
-        next(error);
+        return next(error);
     }
 };
 

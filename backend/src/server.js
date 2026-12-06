@@ -3,6 +3,19 @@ const mongoose = require("mongoose");
 const cors = require("cors");
 require("dotenv").config();
 
+const MONGO_URI = process.env.MONGO_URI && process.env.MONGO_URI.trim();
+const JWT_SECRET = process.env.JWT_SECRET && process.env.JWT_SECRET.trim();
+
+if (!MONGO_URI) {
+    console.error("Erro fatal: variável de ambiente MONGO_URI não definida.");
+    process.exit(1);
+}
+
+if (!JWT_SECRET) {
+    console.error("Erro fatal: variável de ambiente JWT_SECRET não definida.");
+    process.exit(1);
+}
+
 const authRoutes = require("./routes/authRoutes");
 const transactionRoutes = require("./routes/transactionRoutes");
 const errorMiddleware = require("./middlewares/errorMiddleware");
@@ -34,7 +47,7 @@ app.get("/api/dashboard", authMiddleware, (req, res) => {
 // Middleware global de tratamento de erros
 app.use(errorMiddleware);
 
-mongoose.connect(process.env.MONGO_URI)
+mongoose.connect(MONGO_URI)
     .then(() => {
         console.log("MongoDB conectado!");
 
@@ -43,5 +56,6 @@ mongoose.connect(process.env.MONGO_URI)
         });
     })
     .catch((error) => {
-        console.error("Erro ao conectar no MongoDB:", error);
+        console.error("Erro ao conectar no MongoDB:", error.message || error);
+        process.exit(1);
     });
