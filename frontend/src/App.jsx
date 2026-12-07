@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Navigate, Routes, Route } from "react-router-dom";
 import { AuthProvider } from "./context/AuthContext";
 import RotaProtegida from "./components/RotaProtegida";
 import Login from "./pages/Login";
@@ -21,6 +21,8 @@ export default function App() {
             }
           />
           <Route path="/" element={<Login />} />
+          {/* Endereço inexistente: vai para o painel (sem login, a rota protegida leva ao /login) */}
+          <Route path="*" element={<Navigate to="/dashboard" replace />} />
         </Routes>
       </BrowserRouter>
     </AuthProvider>
