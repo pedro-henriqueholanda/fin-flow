@@ -1,10 +1,37 @@
 # 💰 Gerenciador Financeiro MERN
 
-Aplicação web de **gestão financeira pessoal simples**, desenvolvida como projeto acadêmico utilizando a stack **MERN**.
+**Disciplina:** Desenvolvimento Web (Stack MERN)
 
-O objetivo do sistema é permitir que usuários criem uma conta, façam login e organizem seus lançamentos financeiros de forma simples, mantendo as informações persistidas em banco de dados e protegidas por autenticação.
+**Integrantes:**
+- Pedro Henrique Holanda de Oliveira Bezerra — Responsável pelo frontend
+- Antonio Guilherme Viana Silva — Responsável pelo backend
 
-> **Status do projeto:** frontend integrado à API (login, cadastro e CRUD de transações) e empacotamento com Docker; testes finais em andamento
+Projeto acadêmico desenvolvido para a disciplina **Desenvolvimento Web (Stack MERN)**. Trata-se de uma aplicação web para gerenciamento de finanças pessoais, com cadastro e login de usuários, autenticação via **JWT**, CRUD completo de transações financeiras (entradas e saídas) e persistência de dados em **MongoDB**.
+
+A solução integra **React** (frontend), **Node.js** e **Express** (API REST), **MongoDB** (banco de dados) e **Docker Compose** para orquestração dos serviços.
+
+> **Status do projeto:** concluído, integrado e validado com testes funcionais a partir de clonagem limpa via Docker Compose.
+
+### 🚀 Execução rápida com Docker
+
+> **Pré-requisito:** ter o **Docker Desktop** instalado e em execução.
+
+Na raiz do repositório, execute:
+
+```bash
+docker compose up --build
+```
+
+O comando inicia automaticamente os três serviços da aplicação: **frontend**, **backend** e **MongoDB** (local, em container).
+
+Após a inicialização, acesse no computador onde o projeto está executando:
+
+* **Aplicação (frontend): http://localhost:5173**
+* **API (backend): http://localhost:3000**
+
+*(Esses endereços são locais e acessíveis apenas na máquina em execução.)*
+
+Para mais detalhes sobre portas, variáveis de ambiente, uso com MongoDB Atlas ou execução manual sem Docker, consulte [Executando com Docker](#-executando-com-docker) e [Configuração do ambiente](#-configuração-do-ambiente).
 
 ---
 
@@ -17,7 +44,7 @@ A proposta inicial é trabalhar com duas entidades principais:
 * **Usuário**: responsável pela autenticação e propriedade dos dados.
 * **Transação**: representa uma entrada ou saída financeira pertencente a um usuário.
 
-O sistema utiliza autenticação baseada em **JWT**, armazenamento seguro de senhas com **bcrypt** e persistência em **MongoDB Atlas**.
+O sistema utiliza autenticação baseada em **JWT**, armazenamento seguro de senhas com **bcrypt** e persistência em **MongoDB** (local via Docker por padrão, com suporte a **MongoDB Atlas** como alternativa).
 
 ---
 
@@ -45,7 +72,7 @@ O sistema utiliza autenticação baseada em **JWT**, armazenamento seguro de sen
 | **Axios**         | Comunicação entre frontend e API        |
 | **Node.js**       | Ambiente de execução do backend         |
 | **Express**       | Servidor HTTP e API REST                |
-| **MongoDB Atlas** | Banco de dados em nuvem                 |
+| **MongoDB / MongoDB Atlas** | Banco de dados NoSQL (local via Docker ou em nuvem via Atlas) |
 | **Mongoose**      | Modelagem e acesso ao MongoDB           |
 | **bcrypt**        | Hash de senhas                          |
 | **jsonwebtoken**  | Autenticação com JWT                    |
@@ -54,7 +81,7 @@ O sistema utiliza autenticação baseada em **JWT**, armazenamento seguro de sen
 | **Git / GitHub**  | Controle de versão e colaboração        |
 | **Postman**       | Testes da API                           |
 
-> **Docker** e **Docker Compose** empacotam MongoDB, API e frontend (veja "Executando com Docker").
+> **Docker** e **Docker Compose** empacotam MongoDB, API e frontend (veja [Executando com Docker](#-executando-com-docker)).
 
 ---
 
@@ -240,7 +267,7 @@ Informações sensíveis, como a URI do MongoDB e o segredo do JWT, devem perman
 
 * Node.js instalado
 * Git instalado
-* MongoDB Atlas configurado
+* MongoDB Atlas configurado (ou instância local do MongoDB)
 * Postman para testes da API (opcional, mas recomendado)
 
 ### 1. Clone o repositório
@@ -263,6 +290,7 @@ Crie um arquivo `.env` a partir do `.env.example`:
 PORT=3000
 MONGO_URI=sua_connection_string_do_mongodb
 JWT_SECRET=seu_segredo_jwt
+FRONTEND_URL=http://localhost:5173
 ```
 
 > Nunca publique os valores reais de `MONGO_URI` ou `JWT_SECRET`.
@@ -303,25 +331,36 @@ No backend, `FRONTEND_URL` deve ser a **origem exata** do frontend (ex.: `http:/
 
 ## 🐳 Executando com Docker
 
-Com o Docker instalado, um único comando sobe **MongoDB + API + frontend**:
+Com o Docker Desktop instalado e em execução, um único comando na raiz do repositório sobe **MongoDB + API + frontend**:
 
 ```bash
 docker compose up --build
 ```
 
-Depois abra **http://localhost:5173**, crie uma conta e use o painel.
+Depois acesse no navegador:
+
+* **Aplicação (frontend): http://localhost:5173**
+* **API (backend): http://localhost:3000**
+
+Crie uma conta na tela de cadastro e utilize o painel normalmente.
 
 | Serviço | Porta | Observação |
 | --- | --- | --- |
 | `frontend` | 5173 | Vite compilado e servido pelo nginx |
 | `backend` | 3000 | API Express |
-| `mongo` | (interna) | MongoDB 7 com volume `mongo-data` |
+| `mongo` | (interna) | MongoDB 7 local com volume `mongo-data` |
 
-Nenhum `.env` é obrigatório: o compose usa valores de desenvolvimento. Para usar o MongoDB Atlas ou um segredo próprio, defina `MONGO_URI` e `JWT_SECRET` no ambiente ou em um `.env` ao lado do `docker-compose.yml`.
+Por padrão, o Docker utiliza o **MongoDB local** em container (`mongo:7`), não sendo necessário configurar nenhum `.env` (o `docker-compose.yml` já define valores padrão de desenvolvimento). Como alternativa, caso queira utilizar o **MongoDB Atlas** ou um segredo próprio, defina `MONGO_URI` e `JWT_SECRET` no ambiente ou em um arquivo `.env` na raiz, ao lado do `docker-compose.yml`.
 
 > `FRONTEND_URL` (CORS do backend) e `VITE_API_URL` (frontend) já vêm alinhados a `localhost:5173` e `localhost:3000`. Se mudar as portas, ajuste os dois.
 
-Para parar e apagar os dados: `docker compose down -v`.
+Para interromper os containers **preservando os volumes e os dados salvos** no MongoDB:
+
+```bash
+docker compose stop
+```
+
+> ⚠️ **Atenção:** o comando `docker compose down -v` remove os containers **e exclui os volumes**, apagando todos os dados armazenados no banco local.
 
 ---
 
@@ -586,8 +625,8 @@ Cada alteração relevante deve ser desenvolvida em uma branch própria, testada
 
 ## 👥 Integrantes
 
-* Pedro Henrique Holanda
-* Antonio Guilherme Viana Silva
+* Pedro Henrique Holanda de Oliveira Bezerra — Responsável pelo frontend
+* Antonio Guilherme Viana Silva — Responsável pelo backend
 
 ---
 
@@ -611,11 +650,11 @@ Consulte o arquivo `LICENSE` presente na raiz do repositório.
 
 ---
 
-## 🚀 Próximas etapas
+## 🚀 Estado da entrega e melhorias futuras
 
-* Validar o fluxo completo Frontend → API → MongoDB em ambiente real (a integração do frontend com as rotas de transações já está implementada).
-* Executar testes finais de autenticação e CRUD com o backend publicado.
-* Filtro por período e resumo por categoria no painel.
+* ✅ Integração completa entre Frontend, API REST e MongoDB concluída.
+* ✅ Testes funcionais de cadastro, login (JWT) e CRUD de transações validados com sucesso em execução limpa via Docker Compose.
+* 📌 **Possíveis evoluções futuras:** filtro por período e resumo por categoria no painel.
 
 
 ---
@@ -690,4 +729,4 @@ npm run dev
 
 ### Documento de planejamento
 
-O esboço da interface, a árvore de componentes, as responsabilidades e os critérios de UX/acessibilidade estão em [frontend/docs/arquitetura-frontend.md](./frontend/docs/arquitetura-frontend.md). O plano de sprints está em [docs/PLANO-SPRINTS.md](./docs/PLANO-SPRINTS.md) e o roteiro da apresentação em [docs/ROTEIRO-DEMO.md](./docs/ROTEIRO-DEMO.md).
+O esboço da interface, a árvore de componentes, as responsabilidades e os critérios de UX/acessibilidade estão em [frontend/docs/arquitetura-frontend.md](./frontend/docs/arquitetura-frontend.md). O plano de sprints está em [docs/PLANO-SPRINTS.md](./docs/PLANO-SPRINTS.md) e o material de apoio da demonstração está em [docs/ROTEIRO-DEMO.md](./docs/ROTEIRO-DEMO.md).
