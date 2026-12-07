@@ -12,23 +12,37 @@ const transactionSchema = new mongoose.Schema({
         required: true
     },
     value: {
-        type: Number,
+        type: mongoose.Schema.Types.Decimal128,
         required: true,
-        min: 0
+        validate: {
+            validator: function (value) {
+                if (value === null || value === undefined) {
+                    return false;
+                }
+                const numericValue = Number(value.toString());
+                return Number.isFinite(numericValue) && numericValue > 0;
+            },
+            message: "O valor deve ser maior que zero"
+        }
     },
     category: {
         type: String,
         required: true,
-        trim: true
+        trim: true,
+        maxlength: 50
     },
     description: {
         type: String,
-        trim: true
+        trim: true,
+        maxlength: 100
     },
     date: {
         type: Date,
         required: true
     }
-});
+}, {
+    timestamps: true
+    }
+);
 
 module.exports = mongoose.model("Transaction", transactionSchema);

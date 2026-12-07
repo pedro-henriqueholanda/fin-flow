@@ -1,62 +1,60 @@
 const mongoose = require("mongoose");
 const Transaction = require("../models/Transaction");
 
+const ALLOWED_FIELDS = ["type", "value", "category", "description", "date"];
+
+const isPlainObject = (value) =>
+    Boolean(value) && typeof value === "object" && !Array.isArray(value);
+
 const createTransaction = async (req, res, next) => {
     try {
+        if (!isPlainObject(req.body)) {
+            return res.status(400).json({
+                message: "Corpo da requisição inválido"
+            });
+        }
+
+        const { type, value, category, description, date } = req.body;
+
         const transaction = await Transaction.create({
-            ...req.body,
+            type,
+            value,
+            category,
+            description,
+            date,
             user: req.userId
         });
 
-        res.status(201).json(transaction);
+        return res.status(201).json(transaction);
     } catch (error) {
-        next(error); // Passa o erro para o middleware de tratamento de erros
+        return next(error);
     }
 };
 
-const getTransactions = async (req, res) => {
+const getTransactions = async (req, res, next) => {
     try {
-        const transactions = await Transaction.find({ user: req.userId })
-            .sort({ date: -1 });
+        const transactions = await Transaction.find({
+            user: req.userId
+        }).sort({ date: -1 });
 
         res.json(transactions);
     } catch (error) {
-        res.status(500).json({ message: "Erro ao buscar transações" });
+        next(error);
     }
 };
 
-const getTransaction = async (req, res) => {
+const getTransaction = async (req, res, next) => {
     try {
         if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
-            return res.status(400).json({ message: "ID inválido" });
+            return res.status(400).json({
+                message: "ID de transação inválido"
+            });
         }
 
         const transaction = await Transaction.findOne({
             _id: req.params.id,
             user: req.userId
         });
-
-        if (!transaction) {
-            return res.status(404).json({ message: "Transação não encontrada" });
-        }
-
-        res.json(transaction);
-    } catch (error) {
-        res.status(500).json({ message: "Erro ao buscar transação" });
-    }
-};
-
-const updateTransaction = async (req, res) => {
-    try {
-        console.log("ID recebido:", req.params.id);
-        console.log("Usuário autenticado:", req.userId);
-
-        const transaction = await Transaction.findOne({
-            _id: req.params.id,
-            user: req.userId
-        });
-
-        console.log("Transação encontrada:", transaction);
 
         if (!transaction) {
             return res.status(404).json({
@@ -64,27 +62,69 @@ const updateTransaction = async (req, res) => {
             });
         }
 
-        transaction.type = req.body.type;
-        transaction.value = req.body.value;
-        transaction.category = req.body.category;
-        transaction.description = req.body.description;
-        transaction.date = req.body.date;
-
-        await transaction.save();
-
         res.json(transaction);
     } catch (error) {
-        console.error("ERRO NO PUT:", error);
-        res.status(400).json({
-            message: "Erro ao atualizar transação"
-        });
+        next(error);
     }
 };
 
-const deleteTransaction = async (req, res) => {
+const updateTransaction = async (req, res, next) => {
     try {
         if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
-            return res.status(400).json({ message: "ID inválido" });
+            return res.status(400).json({
+                message: "ID de transação inválido"
+            });
+        }
+
+        if (!isPlainObject(req.body)) {
+            return res.status(400).json({
+                message: "Corpo da requisição inválido"
+            });
+        }
+
+        const updateData = {};
+        for (const field of ALLOWED_FIELDS) {
+            if (req.body[field] !== undefined) {
+                updateData[field] = req.body[field];
+            }
+        }
+
+        if (Object.keys(updateData).length === 0) {
+            return res.status(400).json({
+                message: "Informe ao menos um campo válido para atualização"
+            });
+        }
+
+        const transaction = await Transaction.findOneAndUpdate(
+            {
+                _id: req.params.id,
+                user: req.userId
+            },
+            { $set: updateData },
+            {
+                new: true,
+                runValidators: true
+            }
+        );
+
+        if (!transaction) {
+            return res.status(404).json({
+                message: "Transação não encontrada"
+            });
+        }
+
+        return res.json(transaction);
+    } catch (error) {
+        return next(error);
+    }
+};
+
+const deleteTransaction = async (req, res, next) => {
+    try {
+        if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
+            return res.status(400).json({
+                message: "ID de transação inválido"
+            });
         }
 
         const transaction = await Transaction.findOneAndDelete({
@@ -93,13 +133,16 @@ const deleteTransaction = async (req, res) => {
         });
 
         if (!transaction) {
-            return res.status(404).json({ message: "Transação não encontrada" });
+            return res.status(404).json({
+                message: "Transação não encontrada"
+            });
         }
 
-        res.json({ message: "Transação excluída com sucesso" });
+        res.json({
+            message: "Transação excluída com sucesso"
+        });
     } catch (error) {
-        console.error(error);
-        res.status(500).json({ message: "Erro ao excluir transação" });
+        next(error);
     }
 };
 
