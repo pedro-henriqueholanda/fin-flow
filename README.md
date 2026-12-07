@@ -1,6 +1,6 @@
 # 💰 Gerenciador Financeiro MERN
 
-**Disciplina:** Desenvolvimento Web (Stack MERN)
+**Disciplina:** Linguagens e Tecnologias para Desenvolvimento WEB
 
 **Integrantes:**
 - Pedro Henrique Holanda de Oliveira Bezerra — Responsável pelo frontend
